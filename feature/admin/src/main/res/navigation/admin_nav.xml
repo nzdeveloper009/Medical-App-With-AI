@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/admin_nav"
+    app:startDestination="@id/adminDashboardFragment">
+
+    <fragment
+        android:id="@+id/adminDashboardFragment"
+        android:name="com.android.admin.presentation.dashboard.AdminDashboardFragment"
+        android:label="Admin Dashboard"
+        tools:layout="@layout/fragment_admin_dashboard">
+
+        <deepLink app:uri="medicalapp://admin/dashboard" />
+
+        <!-- Local actions within admin module -->
+        <action
+            android:id="@+id/action_admin_to_add_user"
+            app:destination="@id/addUserFragment" />
+        <action
+            android:id="@+id/action_admin_to_user_list"
+            app:destination="@id/userListFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/addUserFragment"
+        android:name="com.android.admin.presentation.adduser.AddUserFragment"
+        android:label="Add User"
+        tools:layout="@layout/fragment_add_user">
+
+        <deepLink app:uri="medicalapp://admin/add_user?userType={userType}" />
+
+        <argument
+            android:name="userType"
+            app:argType="string" />
+    </fragment>
+    <fragment
+        android:id="@+id/userListFragment"
+        android:name="com.android.admin.presentation.userlist.UserListFragment"
+        android:label="User List"
+        tools:layout="@layout/fragment_user_list">
+
+        <deepLink app:uri="medicalapp://admin/user_list?userType={userType}" />
+
+
+        <argument
+            android:name="userType"
+            app:argType="string" />
+    </fragment>
+</navigation>

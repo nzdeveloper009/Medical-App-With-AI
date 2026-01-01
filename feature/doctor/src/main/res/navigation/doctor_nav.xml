@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/doctor_nav"
+    app:startDestination="@id/doctorDashboardFragment">
+
+    <!-- Dashboard -->
+    <fragment
+        android:id="@+id/doctorDashboardFragment"
+        android:name="com.android.doctor.presentation.dashboard.DoctorDashboardFragment"
+        android:label="Doctor Dashboard"
+        tools:layout="@layout/fragment_doctor_dashboard">
+        <deepLink app:uri="medicalapp://doctor/dashboard" />
+        <action
+            android:id="@+id/action_doctor_to_patients"
+            app:destination="@id/patientListFragment" />
+    </fragment>
+
+    <!-- Patient List -->
+    <fragment
+        android:id="@+id/patientListFragment"
+        android:name="com.android.doctor.presentation.patient.list.PatientListFragment"
+        android:label="Patients"
+        tools:layout="@layout/fragment_patient_list">
+
+        <deepLink app:uri="medicalapp://doctor/patients" />
+
+        <action
+            android:id="@+id/action_patients_to_upload_report"
+            app:destination="@id/uploadReportFragment" />
+    </fragment>
+
+    <!-- Upload Report -->
+    <fragment
+        android:id="@+id/uploadReportFragment"
+        android:name="com.android.doctor.presentation.report.UploadReportFragment"
+        android:label="Upload Report"
+        tools:layout="@layout/fragment_upload_report">
+
+        <argument
+            android:name="patientId"
+            app:argType="string" />
+
+        <argument
+            android:name="patientName"
+            app:argType="string" />
+    </fragment>
+
+</navigation>

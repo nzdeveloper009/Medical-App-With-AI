@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/patient_nav"
+    app:startDestination="@id/patientDashboardFragment">
+
+    <!-- Dashboard -->
+    <fragment
+        android:id="@+id/patientDashboardFragment"
+        android:name="com.android.patient.presentation.dashboard.PatientDashboardFragment"
+        android:label="Patient Dashboard"
+        tools:layout="@layout/fragment_patient_dashboard">
+        <deepLink app:uri="medicalapp://patient/dashboard" />
+        <action
+            android:id="@+id/action_patient_to_reports"
+            app:destination="@id/reportListFragment" />
+    </fragment>
+
+    <!-- Report List -->
+    <fragment
+        android:id="@+id/reportListFragment"
+        android:name="com.android.patient.presentation.report.list.ReportListFragment"
+        android:label="My Reports"
+        tools:layout="@layout/fragment_report_list">
+
+        <deepLink app:uri="medicalapp://patient/reports" />
+
+        <action
+            android:id="@+id/action_reports_to_detail"
+            app:destination="@id/reportDetailFragment" />
+    </fragment>
+
+    <!-- Report Detail -->
+    <fragment
+        android:id="@+id/reportDetailFragment"
+        android:name="com.android.patient.presentation.report.detail.ReportDetailFragment"
+        android:label="Report Detail"
+        tools:layout="@layout/fragment_report_detail">
+
+        <argument
+            android:name="reportId"
+            app:argType="string" />
+    </fragment>
+
+
+</navigation>

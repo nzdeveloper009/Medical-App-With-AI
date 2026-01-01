@@ -1,0 +1,29 @@
+<resources>
+    <string name="app_name">Medical App</string>
+
+    <!-- Login -->
+    <string name="email">Email</string>
+    <string name="password">Password</string>
+    <string name="login">Login</string>
+
+    <!-- Admin -->
+    <string name="admin_dashboard">Admin Dashboard</string>
+    <string name="add_doctor">Add Doctor</string>
+    <string name="add_patient">Add Patient</string>
+    <string name="view_doctors">View Doctors</string>
+    <string name="view_patients">View Patients</string>
+    <string name="logout">Logout</string>
+
+    <!-- Add User -->
+    <string name="name">Full Name</string>
+    <string name="specialization">Specialization</string>
+    <string name="license_number">License Number</string>
+    <string name="age">Age</string>
+    <string name="gender">Gender</string>
+    <string name="blood_group">Blood Group</string>
+    <string name="submit">Submit</string>
+
+    <!-- User List -->
+    <string name="no_users_found">No users found</string>
+    <string name="delete">Delete</string>
+</resources>
